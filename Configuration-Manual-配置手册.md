@@ -20,16 +20,37 @@
 
 #### - Top Menu 顶部导航栏相关
 
-分为**menu**和**label**两个模块，控制页首(./kratos-rebirth/layout/\_partial/head.ejs, 第40~42行)的顶部导航栏内容。
+- 分为**menu**和**label**两个模块，控制页首(./kratos-rebirth/layout/\_partial/head.ejs, 第40\~55行)的顶部导航栏内容。
 menu模块提供导航到的页面位置，label模块提供导航选项卡的显示内容。
 请注意menu项与label项需要一一对应，否则可能会出现无法正常显示的情况。
 配置样例随主题附带，可以参考使用。
+
+- 现已加入二级菜单支持，配置格式为：
+
+``` yml
+menu:
+  二级菜单:
+    submenu: true
+    菜单项1: 地址1
+    菜单项2: 地址2
+    ...
+
+label:
+  二级菜单:
+    submenu: 菜单显示内容
+    菜单项1: 菜单项1显示内容
+    菜单项2: 菜单项2显示内容
+    ...
+```
+
+请注意关键词`submenu`不可被改变，其他内容在保证一一对应的情况下可以自定义。
+具体可以参照主题自带的样例配置。
 
 #### - Footer 页脚显示相关
 
 - **qqg_link:** 控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第23\~31行)显示QQ群的加入按钮。如果显示的话，这里可以指定加群的链接。无需显示的话请留空（而*不是*删除这个设置项），相关的代码会自行处理结构生成关系。
 
-- **contact:** 联系方式相关，控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第42~48行)显示各种联系方式的按钮
+- **contact:** 联系方式相关，控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第42\~48行)显示各种联系方式的按钮
 如果要启用的话，请输入相关联系方式的代码（邮箱请使用mailto:mail@example.com这样的格式）；无需显示的内容请留空。
 
 #### - Post Page 文章页面相关
