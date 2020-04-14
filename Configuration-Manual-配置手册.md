@@ -46,6 +46,38 @@ label:
 请注意关键词`submenu`不可被改变，其他内容在保证一一对应的情况下可以自定义。
 具体可以参照主题自带的样例配置。
 
+**额外提示：**二级菜单功能可能会和旧版本的部分函数发生冲突，如果出现意外报错的话可以考虑**检查一下是否存在更新的Hexo版本**，或者[去Github提一个Issue](https://github.com/Candinya/Kratos-Rebirth/issues)。
+此处附上目前开发使用的环境(`package.json`文件)：
+
+``` json
+{
+  "name": "hexo-site",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "hexo generate",
+    "clean": "hexo clean",
+    "deploy": "hexo deploy",
+    "server": "hexo server"
+  },
+  "hexo": {
+    "version": "4.2.0"
+  },
+  "dependencies": {
+    "hexo": "^4.2.0",
+    "hexo-generator-archive": "^1.0.0",
+    "hexo-generator-category": "^1.0.0",
+    "hexo-generator-index": "^1.0.0",
+    "hexo-generator-index-pin-top": "^0.2.2",
+    "hexo-generator-tag": "^1.0.0",
+    "hexo-renderer-ejs": "^1.0.0",
+    "hexo-renderer-marked": "^2.0.0",
+    "hexo-renderer-stylus": "^1.1.0",
+    "hexo-server": "^1.0.0"
+  }
+}
+```
+
 #### - Footer 页脚显示相关
 
 - **qqg_link:** 控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第23\~31行)显示QQ群的加入按钮。如果显示的话，这里可以指定加群的链接。无需显示的话请留空（而*不是*删除这个设置项），相关的代码会自行处理结构生成关系。
@@ -61,11 +93,27 @@ label:
 
 - **share:** (*true/false*)控制文章页面(第30\~33行)是否显示分享链接的按钮
 
-- **comments:** (*true/false*)不希望开启评论功能的话就设定为false吧？
+- **comments:** (*disqus/disqusjs/false*)是想要使用原生的disqus呢，还是试着配置一下disqusjs来提升使用体验呢？如果不想开启评论的话，那就还是设置为false吧~
 
 #### - Disqus 评论相关
 
-- **shortname:** 这个和Disqus的API地址有关，设置的时候记得参照官方文档哦
+- **shortname:** 站点短代号，需与 [Disqus Admin - Settings - General - Shortname](https://disqus.com/admin/settings/general/) 的保持一致
+
+#### - DisqusJS 评论相关
+
+这里使用了[DisqusJS](https://github.com/SukkaW/DisqusJS)这个项目，具体的参数配置相关的可以参考[原始文档](https://github.com/SukkaW/DisqusJS#%E9%85%8D%E7%BD%AE-disqusjs-%E5%8F%82%E6%95%B0)，这里提供的说明仅供参考w
+
+- **shortname:** 站点短代号，需与 [Disqus Admin - Settings - General - Shortname](https://disqus.com/admin/settings/general/) 的保持一致
+
+- **sitename:** 站点名，建议与 [Disqus Admin - Settings - General - Website Name](https://disqus.com/admin/settings/general/) 的保持一致
+
+- **api:** API服务器地址，官方有提供一个反向代理地址`https://disqus.skk.moe/disqus/`，也可以使用其他的API代理服务，或是自建相关的代理，如本站使用自建的代理([https://disqus.candinya.com/api/](https://disqus.candinya.com/api/))
+
+- **apikey:** DisqusJS发起请求时使用的公钥，本主题目前只考虑了一个的情况，如果有多请求需求的话可以考虑直接修改`./kratos-rebirth/layout/_comments/disqusjs.ejs, 第11行`的代码
+
+- **admin:** 站点评论区管理员的Disqus用户名，可以在 [Disqus - Settings - Account - Username](https://disqus.com/home/settings/account/) 获取或进行修改
+
+- **adminlabel:** 站点管理员的提示标签，可以在 [Disqus Admin - Settings - Community - Moderator Badge Text](https://disqus.com/admin/settings/community/) 获取或进行修改
 
 #### - Widgets 侧边栏与挂件
 
@@ -123,7 +171,8 @@ label:
 
 - **pic:** 可以指定这篇文章是否使用自定义的缩略图名称（在文章资源文件夹内），而不是使用随机化的图标
 
-- **top:** 重要的文章，把它们置顶吧！会在首页优先显示哦~
+- **top:** (*true/false*)重要的文章，把它们置顶吧！会在首页优先显示哦~
+补充：请记得安装`hexo-generator-index-pin-top`插件，否则分页时可能会出现分页置顶的情况。
 
 - **edit:** 写完之后又改了改？没问题，把时间告诉我吧！会在文章右下角有显示w
 
@@ -143,4 +192,4 @@ Hexo使用了MarkDown，但是在一些细节的处理上有很棒的技巧哦~
 可以将文章开头的一段作为概要显示在首页主题部分，方法就是在需要分割的地方加入`<!-- more -->`即可w
 
 2. 图片资源
-Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以`{ % asset_img 文件名 备注 % }`的格式插入文章 *（记得删除上文花括号与百分号间为了防止误转义的空格哦）*
+Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以`{% asset_img 文件名 备注 %}`的格式插入文章
