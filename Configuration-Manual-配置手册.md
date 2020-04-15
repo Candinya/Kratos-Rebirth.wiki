@@ -2,7 +2,18 @@
 
 由于这个主题一开始仅是个人使用开发，因此一些相关的代码可能有些混乱，并且有些许bug存在，如果您愿意协助我们一起改进，我们将不胜感激！
 
+此处的配置文档可能会有些许更新不及时导致的疑虑，因此如出现歧义，您可以去查询[原始文档](https://candinya.com/posts/Kratos-Rebirth-Manual/)，如还有任何疑虑，您随时都可以在评论区或是issue区提出。
+
 以下是配置手册，希望能带给您一个轻松愉快的体验。
+
+-----
+
+## 环境需求
+
+为了获得更佳的使用体验，建议安装的插件有：
+
+- hexo-generator-index-pin-top
+- hexo-generator-feed
 
 ## 主题配置
 
@@ -67,6 +78,7 @@ label:
     "hexo": "^4.2.0",
     "hexo-generator-archive": "^1.0.0",
     "hexo-generator-category": "^1.0.0",
+    "hexo-generator-feed": "^2.2.0",
     "hexo-generator-index": "^1.0.0",
     "hexo-generator-index-pin-top": "^0.2.2",
     "hexo-generator-tag": "^1.0.0",
