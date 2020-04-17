@@ -29,6 +29,8 @@
 
 - **snow:** (*true/false*)站点下雪特效开关，控制是否在页脚(~~没错又是我~~第61\~66行)载入下雪相关的代码
 
+- **aplayer:** (*true/false*)用音乐来点缀全新的体验吧！这里可以选择是否开启aplayer播放器哦~
+
 #### - Top Menu 顶部导航栏相关
 
 - 分为**menu**和**label**两个模块，控制页首(./kratos-rebirth/layout/\_partial/head.ejs, 第40\~55行)的顶部导航栏内容。
@@ -81,6 +83,7 @@ label:
     "hexo-generator-feed": "^2.2.0",
     "hexo-generator-index": "^1.0.0",
     "hexo-generator-index-pin-top": "^0.2.2",
+    "hexo-generator-sitemap": "^2.0.0",
     "hexo-generator-tag": "^1.0.0",
     "hexo-renderer-ejs": "^1.0.0",
     "hexo-renderer-marked": "^2.0.0",
@@ -96,6 +99,9 @@ label:
 
 - **contact:** 联系方式相关，控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第42\~48行)显示各种联系方式的按钮
 如果要启用的话，请输入相关联系方式的代码（邮箱请使用mailto:mail@example.com这样的格式）；无需显示的内容请留空。
+
+- **playlist:** 页面左下脚APlayer播放使用的歌单地址，可以使用公开的API服务，或是搭建自己使用的后端。
+我提供了一个后端API的样例，目前本站点使用的就是这个，可以去[Github](https://github.com/Candinya/aplayer-simple-backend)获取。
 
 #### - Post Page 文章页面相关
 
@@ -204,4 +210,4 @@ Hexo使用了MarkDown，但是在一些细节的处理上有很棒的技巧哦~
 可以将文章开头的一段作为概要显示在首页主题部分，方法就是在需要分割的地方加入`<!-- more -->`即可w
 
 2. 图片资源
-Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以`{% asset_img 文件名 备注 %}`的格式插入文章
+Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以{% asset_img 文件名 备注 %`的格式插入文章
