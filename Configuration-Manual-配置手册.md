@@ -158,7 +158,7 @@ label:
 
 ### - Code Highlight Themes 代码高亮主题
 
-- **highlight_theme:** 主题，五选一（normal | night | night eighties | night blue | night bright），控制代码高亮时候使用的配色
+- **highlight_theme:** 主题，五选一（normal | night | night eighties | night blue | night bright），控制代码高亮时候使用的配色，请在`src/css/highlight.css`中自行编辑并压缩样式表文件。
 
 -----
 
