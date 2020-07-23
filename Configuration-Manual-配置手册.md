@@ -8,18 +8,22 @@
 
 -----
 
-## 环境需求
+## 安装提示
 
-为了获得更佳的使用体验，建议安装的插件有：
+由于本模板使用了和默认模板landscape一样的ejs引擎，因此当您完成Hexo站点的安装后，您应该能够直接运行本主题。
+
+但为了进一步提升您的使用体验，我们推荐您安装以下插件：
 
 - hexo-generator-index-pin-top
 - hexo-generator-feed
 
+在运行之前，请您将`_config.yml.site.example`文件内的数据，复制到您**站点**的_config.yml中；
+
 ## 主题配置
 
-### 配置文件地址：`./kratos-rebirth/_config.yml`
+**配置文件地址：`./kratos-rebirth/_config.yml`**
 
-#### - Global 全局配置
+### - Global 全局配置
 
 - **site_analytics:** 站点统计代码，这一行代码会被插入到页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第74行)以提供站点统计数据。如果没有使用相关的代码，可以留空，有需要的话也可以自行修改。
 
@@ -29,9 +33,11 @@
 
 - **snow:** (*true/false*)站点下雪特效开关，控制是否在页脚(~~没错又是我~~第61\~66行)载入下雪相关的代码
 
-- **aplayer:** (*true/false*)用音乐来点缀全新的体验吧！这里可以选择是否开启aplayer播放器哦~
+- **enableDark:** (*true/false*)站点是否启用暗色模式适配。请注意，即使启用了暗色模式，在亮色的环境下主题仍然会渲染为亮色模式；同时用户可以手动选择使用的颜色（右下角菜单栏按钮处）
 
-#### - Top Menu 顶部导航栏相关
+- **indexPostType** (*true/false*)站点首页是否使用文章主题的显示模式（即一开始可见一部分，点击阅读更多可以加载全文，Hexo许多主题都默认的显示模式（而不是现在这种卡片式的陈列方式）
+
+### - Top Menu 顶部导航栏相关
 
 - 分为**menu**和**label**两个模块，控制页首(./kratos-rebirth/layout/\_partial/head.ejs, 第40\~55行)的顶部导航栏内容。
 menu模块提供导航到的页面位置，label模块提供导航选项卡的显示内容。
@@ -81,7 +87,6 @@ label:
     "hexo-generator-archive": "^1.0.0",
     "hexo-generator-category": "^1.0.0",
     "hexo-generator-feed": "^2.2.0",
-    "hexo-generator-index": "^1.0.0",
     "hexo-generator-index-pin-top": "^0.2.2",
     "hexo-generator-sitemap": "^2.0.0",
     "hexo-generator-tag": "^1.0.0",
@@ -93,17 +98,16 @@ label:
 }
 ```
 
-#### - Footer 页脚显示相关
+### - Footer 页脚显示相关
 
-- **qqg_link:** 控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第23\~31行)显示QQ群的加入按钮。如果显示的话，这里可以指定加群的链接。无需显示的话请留空（而*不是*删除这个设置项），相关的代码会自行处理结构生成关系。
+- **group_link:** 控制是否在页面右下角显示群聊的加入按钮。如果显示的话，这里可以指定加群的链接。无需显示的话请留空（而*不是*删除这个设置项），相关的代码会自行处理结构生成关系。
 
 - **contact:** 联系方式相关，控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第42\~48行)显示各种联系方式的按钮
-如果要启用的话，请输入相关联系方式的代码（邮箱请使用mailto:mail@example.com这样的格式）；无需显示的内容请留空。
+如果要启用的话，请输入相关联系方式的代码，直接输入用户名即可（fediverse的实例需要输入实例地址，邮箱请使用mail@example.com这样的格式）；无需显示的内容请留空。
 
-- **playlist:** 页面左下脚APlayer播放使用的歌单地址，可以使用公开的API服务，或是搭建自己使用的后端。
-我提供了一个后端API的样例，目前本站点使用的就是这个，可以去[Github](https://github.com/Candinya/aplayer-simple-backend)获取。
+- **timenotice:** 本站运行时间前的提示文本。
 
-#### - Post Page 文章页面相关
+### - Post Page 文章页面相关
 
 - **show_cc:** (*true/false*)控制文章页面(./kratos-rebirth/layout/post.ejs, 第19\~23行)是否显示CreativeCommon知识共享协议相关的提示内容w
 
@@ -111,13 +115,13 @@ label:
 
 - **share:** (*true/false*)控制文章页面(第30\~33行)是否显示分享链接的按钮
 
-- **comments:** (*disqus/disqusjs/false*)是想要使用原生的disqus呢，还是试着配置一下disqusjs来提升使用体验呢？如果不想开启评论的话，那就还是设置为false吧~
+- **comments:** (*disqus/disqusjs/false*)是想要使用原生的disqus呢，还是试着配置一下disqusjs来提升使用体验呢？如果不想开启评论的话，那就还是设置为false吧\~
 
-#### - Disqus 评论相关
+### - Disqus 评论相关
 
 - **shortname:** 站点短代号，需与 [Disqus Admin - Settings - General - Shortname](https://disqus.com/admin/settings/general/) 的保持一致
 
-#### - DisqusJS 评论相关
+### - DisqusJS 评论相关
 
 这里使用了[DisqusJS](https://github.com/SukkaW/DisqusJS)这个项目，具体的参数配置相关的可以参考[原始文档](https://github.com/SukkaW/DisqusJS#%E9%85%8D%E7%BD%AE-disqusjs-%E5%8F%82%E6%95%B0)，这里提供的说明仅供参考w
 
@@ -133,7 +137,16 @@ label:
 
 - **adminlabel:** 站点管理员的提示标签，可以在 [Disqus Admin - Settings - Community - Moderator Badge Text](https://disqus.com/admin/settings/community/) 获取或进行修改
 
-#### - Widgets 侧边栏与挂件
+### - APlayer 音乐播放器相关（页面左下角）
+
+- **enabled:** (*true/false*)用音乐来点缀全新的体验吧！这里可以选择是否开启aplayer播放器哦\~
+
+- **playlist:** APlayer播放使用的歌单地址，可以使用公开的API服务，或是搭建自己使用的后端。
+我提供了一个后端API的样例，目前本站点使用的就是这个，可以去[Github](https://github.com/Candinya/aplayer-simple-backend)获取。
+
+- **order:** (*list/random*)音乐播放的顺序，我个人比较喜欢的是random模式，这样就能避免每次访问博客时，都是从第一首音乐开始播放的尴尬清情况。
+
+### - Widgets 侧边栏与挂件
 
 - **sidebar:** (*left/right/none*)是否启用侧边栏与小工具
 若设置为left则会显示在页首2(./kratos-rebirth/layout/\_partial/header.ejs, 第13\~21行)
@@ -143,7 +156,7 @@ label:
 
 - **avataUri:** 头像的图片地址链接，例如我用的是gravatar的API
 
-#### - Code Highlight Themes 代码高亮主题
+### - Code Highlight Themes 代码高亮主题
 
 - **highlight_theme:** 主题，五选一（normal | night | night eighties | night blue | night bright），控制代码高亮时候使用的配色
 
@@ -151,35 +164,31 @@ label:
 
 ## 主JavaScript配置
 
-### 配置文件地址：`./kratos-rebirth/source/js/kratosr.js`
+**配置文件地址：`./kratos-rebirth/src/js/kratosr.js`**
 
-已经将所有的配置项集中到文件顶端，方便修改
+{% alertbox info "配置完成后请使用gulp压缩，以保证确实将配置项写入了source/js/kratosr.min.js文件内；如果无法使用gulp压缩，您也可以直接编辑对应的min.js文件，文件头部的参数设置区是一致的，应该能直接看明白。" %}
+
+已经将所有的配置项集中到文件顶端，方便修改。
 
 - **kr.thome** 站点根目录，由于这里的JS并没有连接到站点配置用的yml文件，因此此处的站点根目录请手动输入。例如站点放置在`example.com/dir/`下的话，此项的内容就应填写为`/dir/`。如果直接放置在根目录下，请留`/`。
 
 - **kr.ctime** 站点的创建时间。该项与页脚的运行时间有直接关联，建议按照样例格式进行书写，以免出现莫名其妙的报错。
 
-- **kr.donate** 捐助按钮上显示的文字，建议不要太长以免溢出，如果不显示捐助按钮的话就不用去管它啦~
+- **kr.donateBtn** 捐助按钮上显示的文字，建议不要太长以免溢出，如果不显示捐助按钮的话就不用去管它啦\~
 
-- **kr.scan** 二维码小窗口上的小标题，如果不显示捐助按钮的话也不用去管它啦~
+- **kr.scanNotice** 二维码小窗口上的小标题，如果不显示捐助按钮的话也不用去管它啦\~
 
-- **kr.alipay** 支付宝二维码的文件地址
+- **kr.qr_alipay** 支付宝二维码的文件地址
 
-- **kr.wechat** 微信支付二维码的文件地址
+- **kr.qr_wechat** 微信支付二维码的文件地址
 
-- **kr.copy_notify** 一个比较恶意的复制提示，不点确认的话会卡住复制操作，内容暂时不会被放入剪贴板
+- **kr.siteLeaveEvent** 是否启用站点失焦事件（只是为了卖萌，有可能会影响到历史记录，请谨慎开启）
 
-- **kr.copy_notify_text** 复制提示的文本
+- **kr.leaveLogo** 离开时候的站点图标文件
 
-- **kr.site_logo** 站点的Logo文件地址，请注意与上文主配置项的内容保持一致
+- **kr.leaveTitle** 离开时候站点标题的追加内容
 
-- **kr.enable_site_leave_event** 是否启用站点失焦事件（只是为了卖萌，有可能会影响到历史记录，请谨慎开启）
-
-- **kr.site_logo_leave** 离开时候的站点图标文件
-
-- **kr.site_title_leave** 离开时候站点标题的追加内容
-
-- **kr.site_title_return** 返回时候站点标题的追加内容
+- **kr.returnTitle** 返回时候站点标题的追加内容
 
 -----
 
@@ -189,10 +198,12 @@ label:
 
 - **pic:** 可以指定这篇文章是否使用自定义的缩略图名称（在文章资源文件夹内），而不是使用随机化的图标
 
-- **top:** (*true/false*)重要的文章，把它们置顶吧！会在首页优先显示哦~
-补充：请记得安装`hexo-generator-index-pin-top`插件，否则分页时可能会出现分页置顶的情况。
+- **top:** (*true/false*)重要的文章，把它们置顶吧！会在首页优先显示哦\~
+补充：请记得安装`hexo-generator-index-pin-top`插件。
 
-- **edit:** 写完之后又改了改？没问题，把时间告诉我吧！会在文章右下角有显示w
+- **comments:** (*true/false*)是否为单篇文章指定开启或关闭评论区
+
+- **toc：** (*true/false*)该文章是否需要生成目录
 
 -----
 
@@ -202,12 +213,72 @@ label:
 
 -----
 
+## 模板特有标签组件
+
+### 提示信息
+
+{% alertbox success "成功啦o(*￣▽￣*)ブ" %}
+
+{% alertbox danger "有危险Σ(っ °Д °;)っ" %}
+
+{% alertbox info "有消息(・∀・(・∀・(・∀・*)" %}
+
+{% alertbox warning "当心哦≧ ﹏ ≦" %}
+
+``` md
+{% alertbox success "成功啦o(*￣▽￣*)ブ" %}
+{% alertbox danger "有危险Σ(っ °Д °;)っ" %}
+{% alertbox info "有消息(・∀・(・∀・(・∀・*)" %}
+{% alertbox warning "当心哦≧ ﹏ ≦" %}
+```
+
+### 折叠内容
+
+{% collapse 这是一条折叠内容 %}
+
+``` md
+{% collapse 折叠框的标题 %}
+
+被折叠的内容 1
+被折叠的内容 2
+...
+
+{% endcollapse %}
+```
+
+{% endcollapse %}
+
+### 提示面板
+
+{% colorpanel info "这是一个提示面板框" %}
+
+``` md
+{% colorpanel TYPE 面板框的标题 %}
+
+面板里的内容 1
+面板里的内容 2
+...
+
+{% endcolorpanel %}
+```
+
+TYPE是面板框的类型，可以是：
+
+- successs
+- danger
+- info
+- warning
+
+{% endcolorpanel %}
+
+-----
+
 ## 关于Hexo书写的小技巧
 
-Hexo使用了MarkDown，但是在一些细节的处理上有很棒的技巧哦~
+Hexo使用了MarkDown，但是在一些细节的处理上有很棒的技巧哦\~
 
 1. 文章概要
-可以将文章开头的一段作为概要显示在首页主题部分，方法就是在需要分割的地方加入`<!-- more -->`即可w
+可以将文章开头的一段作为概要显示在首页主题部分，方法就是在需要分割的地方加入`<!-- more -->`即可；或者可以在文章头指定excerpt哦w
 
 2. 图片资源
-Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以{% asset_img 文件名 备注 %`的格式插入文章
+Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以`{% asset_img 文件名 备注 %}`的格式插入文章
