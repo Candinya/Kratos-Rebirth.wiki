@@ -17,7 +17,7 @@
 - hexo-generator-index-pin-top
 - hexo-generator-feed
 
-在运行之前，请您将`_config.yml.site.example`文件内的数据，复制到您**站点**的_config.yml中；
+在运行之前，请您将`_config.yml.example`文件复制一份，并重命名为`_config.yml`；
 
 ## 主题配置
 
@@ -80,10 +80,10 @@ label:
     "server": "hexo server"
   },
   "hexo": {
-    "version": "4.2.0"
+    "version": "5.0.0"
   },
   "dependencies": {
-    "hexo": "^4.2.0",
+    "hexo": "^5.0.0",
     "hexo-generator-archive": "^1.0.0",
     "hexo-generator-category": "^1.0.0",
     "hexo-generator-feed": "^2.2.0",
@@ -91,7 +91,7 @@ label:
     "hexo-generator-sitemap": "^2.0.0",
     "hexo-generator-tag": "^1.0.0",
     "hexo-renderer-ejs": "^1.0.0",
-    "hexo-renderer-marked": "^2.0.0",
+    "hexo-renderer-marked": "^3.0.0",
     "hexo-renderer-stylus": "^1.1.0",
     "hexo-server": "^1.0.0"
   }
@@ -154,41 +154,38 @@ label:
 
 - **widgets:** 启用的小部件，默认全部启用，不喜欢的就删掉吧w
 
-- **avataUri:** 头像的图片地址链接，例如我用的是gravatar的API
+- **avataUri:** 头像的图片地址链接，例如我用的是gravatar
+
+### - FancyBox 图片放大显示
+
+- **fancybox:** (*true/false*)启用图片放大显示工具，点击文章内的图片可以进行全屏放大操作
+
+### - Search 搜索
+
+- **enable:** (*true/false*)是否启用站点搜索功能
+
+- **path:** 搜索数据库的文件名，一般保持默认`search.json`即可
+
+- **field:** 搜索的区域，可以是页面，或是文章，或是所有内容。默认情况下是仅搜索文章内容。
+
+- **content:** (*true/false*)搜索内容是否包含文章或是页面的详细内容
+
+### - JsConfig JavaScript 调用需要的系列配置项
+
+- **main:** 主JavaScript配置
+  - **picCDN** (*true/false*)图片是否使用CDN来载入（如果有本地替换过图片的话，请千万不要设置成true）
+  - **createTime** 站点建立的时间，请改成您站点建立的时间。该项与页脚的运行时间有直接关联，建议按照样例格式进行书写，以免出现莫名其妙的报错。
+  - **donateBtn** 捐助按钮上显示的文字，建议不要太长以免溢出，如果不显示捐助按钮的话就不用去管它啦\~
+  - **kr.scanNotice** 二维码小窗口上的小标题，如果不显示捐助按钮的话也不用去管它啦\~
+  - **qr_alipay** 支付宝二维码的文件地址
+  - **qr_wechat** 微信支付二维码的文件地址
+  - **siteLeaveEvent** (*true/false*)是否启用站点失焦事件（只是为了卖萌，有可能会影响到历史记录，请谨慎开启）
+  - **leaveTitle** 离开时候站点标题的追加内容
+  - **returnTitle** 返回时候站点标题的追加内容
 
 ### - Code Highlight Themes 代码高亮主题
 
 - **highlight_theme:** 主题，五选一（normal | night | night eighties | night blue | night bright），控制代码高亮时候使用的配色，请在`src/css/highlight.css`中自行编辑并压缩样式表文件。
-
------
-
-## 主JavaScript配置
-
-**配置文件地址：`./kratos-rebirth/src/js/kratosr.js`**
-
-{% alertbox info "配置完成后请使用gulp压缩，以保证确实将配置项写入了source/js/kratosr.min.js文件内；如果无法使用gulp压缩，您也可以直接编辑对应的min.js文件，文件头部的参数设置区是一致的，应该能直接看明白。" %}
-
-已经将所有的配置项集中到文件顶端，方便修改。
-
-- **kr.thome** 站点根目录，由于这里的JS并没有连接到站点配置用的yml文件，因此此处的站点根目录请手动输入。例如站点放置在`example.com/dir/`下的话，此项的内容就应填写为`/dir/`。如果直接放置在根目录下，请留`/`。
-
-- **kr.ctime** 站点的创建时间。该项与页脚的运行时间有直接关联，建议按照样例格式进行书写，以免出现莫名其妙的报错。
-
-- **kr.donateBtn** 捐助按钮上显示的文字，建议不要太长以免溢出，如果不显示捐助按钮的话就不用去管它啦\~
-
-- **kr.scanNotice** 二维码小窗口上的小标题，如果不显示捐助按钮的话也不用去管它啦\~
-
-- **kr.qr_alipay** 支付宝二维码的文件地址
-
-- **kr.qr_wechat** 微信支付二维码的文件地址
-
-- **kr.siteLeaveEvent** 是否启用站点失焦事件（只是为了卖萌，有可能会影响到历史记录，请谨慎开启）
-
-- **kr.leaveLogo** 离开时候的站点图标文件
-
-- **kr.leaveTitle** 离开时候站点标题的追加内容
-
-- **kr.returnTitle** 返回时候站点标题的追加内容
 
 -----
 
