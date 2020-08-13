@@ -107,6 +107,10 @@ label:
 
 - **timenotice:** 本站运行时间前的提示文本。
 
+- **icp:** ICP备案号，便于生成快捷链接，如`萌ICP备22010101号`
+
+- **psr:** 公安备案号，便于生成快捷链接，如`371402000001`
+
 ### - Post Page 文章页面相关
 
 - **show_cc:** (*true/false*)控制文章页面(./kratos-rebirth/layout/post.ejs, 第19\~23行)是否显示CreativeCommon知识共享协议相关的提示内容w
