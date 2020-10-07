@@ -25,9 +25,9 @@
 
 ### - Global 全局配置
 
-- **site_analytics:** 站点统计代码，这一行代码会被插入到页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第74行)以提供站点统计数据。如果没有使用相关的代码，可以留空，有需要的话也可以自行修改。
+- **site_analytics:** 站点统计代码，这一行代码会被插入到页脚(./kratos-rebirth/layout/\_partial/footer.ejs)修改。
 
-- **hoster:** 网站托管服务提供者，这个是出于感恩性的可选添加内容，这一个链接会被插入到页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第52行)
+- **hoster:** 网站托管服务提供者，这个是出于感恩性的可选添加内容，这一个链接会被插入到页脚
 
 - **site_logo:** 网站的LOGO图片文件，请注意与后面核心JS的设置保持一致
 
@@ -35,11 +35,15 @@
 
 - **enableDark:** (*true/false*)站点是否启用暗色模式适配。请注意，即使启用了暗色模式，在亮色的环境下主题仍然会渲染为亮色模式；同时用户可以手动选择使用的颜色（右下角菜单栏按钮处）
 
+- **mathjax:** (*true/false*)站点是否启用MathJax支持（可用于渲染各种公式）。相关的使用提示可以参阅[文末的提示部分](#关于MathJax对公式进行的处理)。
+
+- **cdn** (*true/false*)为静态资源开启CDN加速（使用jsDelivr）。请注意，如果您修改了任何静态资源，那么请保持此项为false（同时也是默认状态）
+
 - **indexPostType** (*true/false*)站点首页是否使用文章主题的显示模式（即一开始可见一部分，点击阅读更多可以加载全文，Hexo许多主题都默认的显示模式（而不是现在这种卡片式的陈列方式）
 
 ### - Top Menu 顶部导航栏相关
 
-- 分为**menu**和**label**两个模块，控制页首(./kratos-rebirth/layout/\_partial/head.ejs, 第40\~55行)的顶部导航栏内容。
+- 分为**menu**和**label**两个模块，控制页首(./kratos-rebirth/layout/\_partial/head.ejs)的顶部导航栏内容。
 menu模块提供导航到的页面位置，label模块提供导航选项卡的显示内容。
 请注意menu项与label项需要一一对应，否则可能会出现无法正常显示的情况。
 配置样例随主题附带，可以参考使用。
@@ -80,18 +84,18 @@ label:
     "server": "hexo server"
   },
   "hexo": {
-    "version": "5.0.0"
+    "version": "5.2.0"
   },
   "dependencies": {
-    "hexo": "^5.0.0",
+    "hexo": "^5.2.0",
     "hexo-generator-archive": "^1.0.0",
     "hexo-generator-category": "^1.0.0",
     "hexo-generator-feed": "^2.2.0",
     "hexo-generator-index-pin-top": "^0.2.2",
-    "hexo-generator-sitemap": "^2.0.0",
+    "hexo-generator-sitemap": "^2.1.0",
     "hexo-generator-tag": "^1.0.0",
     "hexo-renderer-ejs": "^1.0.0",
-    "hexo-renderer-marked": "^3.0.0",
+    "hexo-renderer-marked": "^3.3.0",
     "hexo-renderer-stylus": "^1.1.0",
     "hexo-server": "^1.0.0"
   }
@@ -102,7 +106,7 @@ label:
 
 - **group_link:** 控制是否在页面右下角显示群聊的加入按钮。如果显示的话，这里可以指定加群的链接。无需显示的话请留空（而*不是*删除这个设置项），相关的代码会自行处理结构生成关系。
 
-- **contact:** 联系方式相关，控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第42\~48行)显示各种联系方式的按钮
+- **contact:** 联系方式相关，控制是否在页脚(./kratos-rebirth/layout/\_partial/footer.ejs)显示各种联系方式的按钮
 如果要启用的话，请输入相关联系方式的代码，直接输入用户名即可（fediverse的实例需要输入实例地址，邮箱请使用mail@example.com这样的格式）；无需显示的内容请留空。
 
 - **timenotice:** 本站运行时间前的提示文本。
@@ -113,13 +117,13 @@ label:
 
 ### - Post Page 文章页面相关
 
-- **show_cc:** (*true/false*)控制文章页面(./kratos-rebirth/layout/post.ejs, 第19\~23行)是否显示CreativeCommon知识共享协议相关的提示内容w
+- **show_cc:** (*true/false*)控制文章页面(./kratos-rebirth/layout/post.ejs)是否显示CreativeCommon知识共享协议相关的提示内容w
 
-- **donate:** (*true/false*)控制文章页面(第27\~29行)是否显示捐助的二维码按钮，二维码链接可以在站点的JS里进行修改（详见下文）
+- **donate:** (*true/false*)控制文章页面是否显示捐助的二维码按钮，二维码链接可以在站点的JS里进行修改（详见下文）
 
-- **share:** (*true/false*)控制文章页面(第30\~33行)是否显示分享链接的按钮
+- **share:** (*true/false*)控制文章页面是否显示分享链接的按钮
 
-- **comments:** (*disqus/disqusjs/false*)是想要使用原生的disqus呢，还是试着配置一下disqusjs来提升使用体验呢？如果不想开启评论的话，那就还是设置为false吧\~
+- **comments:** (*disqus/disqusjs/vanila/false*)是想要使用原生的disqus呢，还是试着配置一下disqusjs来提升使用体验呢？如果不想开启评论的话，那就还是设置为false吧\~
 
 ### - Disqus 评论相关
 
@@ -135,11 +139,19 @@ label:
 
 - **api:** API服务器地址，官方有提供一个反向代理地址`https://disqus.skk.moe/disqus/`，也可以使用其他的API代理服务，或是自建相关的代理，如本站使用自建的代理([https://disqus.candinya.com/api/](https://disqus.candinya.com/api/))
 
-- **apikey:** DisqusJS发起请求时使用的公钥，本主题目前只考虑了一个的情况，如果有多请求需求的话可以考虑直接修改`./kratos-rebirth/layout/_comments/disqusjs.ejs, 第11行`的代码
+- **apikey:** DisqusJS发起请求时使用的公钥，本主题目前只考虑了一个的情况，如果有多请求需求的话可以考虑直接修改`./kratos-rebirth/layout/_comments/disqusjs.ejs`的代码
 
 - **admin:** 站点评论区管理员的Disqus用户名，可以在 [Disqus - Settings - Account - Username](https://disqus.com/home/settings/account/) 获取或进行修改
 
 - **adminlabel:** 站点管理员的提示标签，可以在 [Disqus Admin - Settings - Community - Moderator Badge Text](https://disqus.com/admin/settings/community/) 获取或进行修改
+
+### - Vanila 评论相关
+
+- **app_id:** 您LeanCloud的APP ID
+
+- **app_key:** 您LeanCloud的APP Key
+
+- **visitor:** (*true/false*)是否开启[Valine的阅读统计功能](https://valine.js.org/visitor.html)
 
 ### - APlayer 音乐播放器相关（页面左下角）
 
@@ -153,8 +165,8 @@ label:
 ### - Widgets 侧边栏与挂件
 
 - **sidebar:** (*left/right/none*)是否启用侧边栏与小工具
-若设置为left则会显示在页首2(./kratos-rebirth/layout/\_partial/header.ejs, 第13\~21行)
-若设置为right则会显示在页脚(./kratos-rebirth/layout/\_partial/footer.ejs, 第1\~9行)
+若设置为left则会显示在页首2(./kratos-rebirth/layout/\_partial/header.ejs)
+若设置为right则会显示在页脚(./kratos-rebirth/layout/\_partial/footer.ejs)
 
 - **widgets:** 启用的小部件，默认全部启用，不喜欢的就删掉吧w
 
@@ -190,6 +202,11 @@ label:
 ### - Code Highlight Themes 代码高亮主题
 
 - **highlight_theme:** 主题，五选一（normal | night | night eighties | night blue | night bright），控制代码高亮时候使用的配色，请在`src/css/highlight.css`中自行编辑并压缩样式表文件。
+
+### - Site verify related 站点所有权验证相关
+
+- **site_verify:**
+  - **google:** [Google Search](https://search.google.com/search-console/)，只填写中间那一串随机码即可
 
 -----
 
@@ -274,12 +291,18 @@ TYPE是面板框的类型，可以是：
 
 -----
 
+## 关于MathJax对公式进行的处理
+
+由于目前文章内的内容全部都会先过一遍Hexo的Markdown解释器，因而所有的转义符都会被解释器处理（如`\\`会被转译成`\`，`\(`会被转义成`(`），所以需要您手动将公式中可能出现的会被转义的内容中的单反斜杠改为双反斜杠（以此保证转义后仍然能在前端被MathJax进行转义处理）
+
+-----
+
 ## 关于Hexo书写的小技巧
 
 Hexo使用了MarkDown，但是在一些细节的处理上有很棒的技巧哦\~
 
 1. 文章概要
-可以将文章开头的一段作为概要显示在首页主题部分，方法就是在需要分割的地方加入`<!-- more -->`即可；或者可以在文章头指定excerpt哦w
+可以将文章开头的一段作为概要显示在首页主题部分，方法就是在需要分割的地方加入`<!-- more -->`即可；或者可以在文章头指定excerpt
 
 2. 图片资源
-Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以`{% asset_img 文件名 备注 %}`的格式插入文章
+Hexo有为每篇文章生成一个资源文件夹，可以将图片资源以`{% asset_img 文件名 备注 %}`的格式插入文章，本主题引入的fancybox会自动实现对文章内图片的放大功能。
