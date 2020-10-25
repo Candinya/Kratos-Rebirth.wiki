@@ -145,7 +145,7 @@ label:
 
 - **adminlabel:** 站点管理员的提示标签，可以在 [Disqus Admin - Settings - Community - Moderator Badge Text](https://disqus.com/admin/settings/community/) 获取或进行修改
 
-### - Vanila 评论相关
+### - Valine 评论相关
 
 - **app_id:** 您LeanCloud的APP ID
 
