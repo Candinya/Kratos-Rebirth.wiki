@@ -123,7 +123,7 @@ label:
 
 - **share:** (*true/false*)控制文章页面是否显示分享链接的按钮
 
-- **comments:** (*disqus/disqusjs/vanila/false*)是想要使用原生的disqus呢，还是试着配置一下disqusjs来提升使用体验呢？如果不想开启评论的话，那就还是设置为false吧\~
+- **comments:** (*disqus/disqusjs/valine/false*)是想要使用原生的disqus呢，还是试着配置一下disqusjs来提升使用体验呢？如果不想开启评论的话，那就还是设置为false吧\~
 
 ### - Disqus 评论相关
 
