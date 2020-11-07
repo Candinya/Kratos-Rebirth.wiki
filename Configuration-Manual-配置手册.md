@@ -33,13 +33,13 @@
 
 - **snow:** (*true/false*)站点下雪特效开关，控制是否在载入下雪相关的代码。
 
-- **enableDark:** (*true/false*)站点是否启用暗色模式适配。请注意，即使启用了暗色模式，在亮色的环境下主题仍然会渲染为亮色模式；同时用户可以手动选择使用的颜色（右下角菜单栏按钮处）。
-
-- **mathjax:** (*true/false*)站点是否启用MathJax支持（可用于渲染各种公式）。相关的使用提示可以参阅[文末的提示部分](#关于MathJax对公式进行的处理)。
+- **enable_dark:** (*true/false*)站点是否启用暗色模式适配。请注意，即使启用了暗色模式，在亮色的环境下主题仍然会渲染为亮色模式；同时用户可以手动选择使用的颜色（右下角菜单栏按钮处）。
 
 - **cdn** (*true/false*)为静态资源开启CDN加速（使用jsDelivr）。请注意，如果您修改了任何静态资源，那么请保持此项为false（同时也是默认状态）
 
-- **indexPostType** (*true/false*)站点首页是否使用文章主题的显示模式（即一开始可见一部分，点击阅读更多可以加载全文，Hexo许多主题都默认的显示模式（而不是默认的这种卡片式的陈列方式）
+### - Index 首页配置相关
+
+- **post_type** (*true/false*)站点首页是否使用文章主题的显示模式（即一开始可见一部分，点击阅读更多可以加载全文，Hexo许多主题都默认的显示模式（而不是默认的这种卡片式的陈列方式）
 
 ### - Top Menu 顶部导航栏相关
 
@@ -70,37 +70,7 @@ label:
 具体可以参照主题自带的样例配置。
 
 **额外提示：**二级菜单功能可能会和旧版本的部分函数发生冲突，如果出现意外报错的话可以考虑**检查一下是否存在更新的Hexo版本**，或者[去Github提一个Issue](https://github.com/Candinya/Kratos-Rebirth/issues)。
-此处附上目前开发使用的环境(`package.json`文件)：
-
-``` json
-{
-  "name": "hexo-site",
-  "version": "0.0.0",
-  "private": true,
-  "scripts": {
-    "build": "hexo generate",
-    "clean": "hexo clean",
-    "deploy": "hexo deploy",
-    "server": "hexo server"
-  },
-  "hexo": {
-    "version": "5.2.0"
-  },
-  "dependencies": {
-    "hexo": "^5.2.0",
-    "hexo-generator-archive": "^1.0.0",
-    "hexo-generator-category": "^1.0.0",
-    "hexo-generator-feed": "^2.2.0",
-    "hexo-generator-index-pin-top": "^0.2.2",
-    "hexo-generator-sitemap": "^2.1.0",
-    "hexo-generator-tag": "^1.0.0",
-    "hexo-renderer-ejs": "^1.0.0",
-    "hexo-renderer-marked": "^3.3.0",
-    "hexo-renderer-stylus": "^1.1.0",
-    "hexo-server": "^1.0.0"
-  }
-}
-```
+目前开发使用的环境(`package.json`文件)可以参见[🎁 使用环境小贴士](https://github.com/Candinya/Kratos-Rebirth#-%E4%BD%BF%E7%94%A8%E7%8E%AF%E5%A2%83%E5%B0%8F%E8%B4%B4%E5%A3%AB)
 
 ### - Footer 页脚显示相关
 
@@ -147,11 +117,15 @@ label:
 
 ### - Valine 评论相关
 
+这里使用了[Valine](https://valine.js.org/)这个项目，具体的参数配置相关的可以参考[原始文档](https://valine.js.org/configuration.html)，这里提供的说明仅供参考；如果您有自定义功能的需要，您可以考虑手动修改`layout/_comments/valine.ejs`文件中相关的配置内容。
+
 - **app_id:** 您LeanCloud的APP ID
 
 - **app_key:** 您LeanCloud的APP Key
 
 - **visitor:** (*true/false*)是否开启[Valine的阅读统计功能](https://valine.js.org/visitor.html)
+
+- **enableQQ:** (*true/false*)是否开启[昵称框自动获取QQ昵称和QQ头像](https://valine.js.org/configuration.html#enableQQ)
 
 ### - APlayer 音乐播放器相关（页面左下角）
 
